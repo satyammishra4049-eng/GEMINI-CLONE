@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const passport_1 = __importDefault(require("passport"));
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const requireDatabase_1 = require("../middleware/requireDatabase");
+const authController_1 = require("../controllers/authController");
+const router = express_1.default.Router();
+router.post('/register', requireDatabase_1.requireDatabase, authController_1.registerWithEmail);
+router.post('/login', requireDatabase_1.requireDatabase, authController_1.loginWithEmail);
+router.post('/send-code', requireDatabase_1.requireDatabase, authController_1.sendVerificationCode);
+router.post('/verify-email', requireDatabase_1.requireDatabase, authController_1.verifyEmail);
+router.get('/google', passport_1.default.authenticate('google', { scope: ['profile', 'email'], session: false }));
+router.get('/google/callback', passport_1.default.authenticate('google', { session: false, failureRedirect: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/auth/error` }), authController_1.handleAuthSuccess);
+router.get('/me', requireDatabase_1.requireDatabase, authMiddleware_1.requireAuth, authController_1.getAuthUser);
+router.post('/logout', requireDatabase_1.requireDatabase, authMiddleware_1.requireAuth, authController_1.logout);
+exports.default = router;

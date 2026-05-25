@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CRITICAL: Always dark background on page load
+   ============================================ */
+html,
+body {
+  background-color: #000000 !important;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* Never flash white/unstyled on refresh */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Default styles for all text */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Root CSS variables */
+:root {
+  color-scheme: dark;
+  --g-bg: #0a0a0a;
+  --g-surface: #141414;
+  --g-elevated: #1c1c1c;
+  --g-line: #2a2a2a;
+  --g-orange: #f97316;
+  --g-orange-soft: #fb923c;
+  --g-text: #f5f5f5;
+  --g-muted: #a3a3a3;
+}
+
+/* Button and input baseline */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(249, 115, 22, 0.35);
+  color: #fff;
+}
+
+/* Scrollbar styling */
+@layer components {
+  .gemini-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .gemini-scroll::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 999px;
+  }
+
+  .gemini-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--g-line);
+    background: rgba(28, 28, 28, 0.92);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .gemini-pill:focus-within {
+    border-color: rgba(249, 115, 22, 0.45);
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.12), 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .gemini-icon-btn {
+    display: flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 1px solid var(--g-line);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .gemini-icon-btn:hover {
+    background: rgba(249, 115, 22, 0.1);
+    border-color: rgba(249, 115, 22, 0.3);
+  }
+}
+

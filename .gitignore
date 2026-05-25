@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+/frontend/.next
+/frontend/node_modules/
+/backend/node_modules/
+/frontend/out
+/frontend/.idea
+/backend/.idea
